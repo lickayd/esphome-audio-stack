@@ -71,10 +71,11 @@ async def to_code(config):
 
     cg.add_define("USE_AUDIO_PROCESSOR")
 
-    # esp_aec wraps the ESP-SR v2 low-level afe_aec API directly so no-codec
-    # devices do not need the full GMF pipeline or codec stack. Track the
-    # current 2.x line for Espressif's full-duplex AEC fixes.
-    add_idf_component(name="espressif/esp-sr", ref="2.6.0")
+    # esp_aec wraps the ESP-SR low-level afe_aec API directly so no-codec
+    # devices do not need the full GMF pipeline or codec stack.
+    # Migrate to ESP-SR 3.0.0 and pin the corresponding ESP-DL dependency.
+    add_idf_component(name="espressif/esp-sr", ref="3.0.0")
+    add_idf_component(name="espressif/esp-dl", ref="3.3.17")
 
 
 @automation.register_action(
